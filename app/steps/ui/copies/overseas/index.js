@@ -10,7 +10,7 @@ class CopiesOverseas extends ValidationStep {
 
     getContextData(req) {
         const ctx = super.getContextData(req);
-        ctx.overseas = ctx.overseas ? parseInt(ctx.overseas): ctx.overseas;
+        ctx.overseas = ctx.overseas ? Number.parseInt(ctx.overseas): ctx.overseas;
         return ctx;
     }
 
