@@ -41,7 +41,7 @@ class DeceasedDob extends DateStep {
             errors.push(FieldError(`dob-${missingFields.join('-')}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         } else if (missingFields.length === 1) {
             errors.push(FieldError(`dob-${missingFields[0]}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
-        } else if (isNonNumeric || isDobDateOutOfRange || isNaN(dob.getTime()) || !DateValidation.isPositive([day, month, year])) {
+        } else if (isNonNumeric || isDobDateOutOfRange || Number.isNaN(dob.getTime()) || !DateValidation.isPositive([day, month, year])) {
             errors.push(FieldError('dob-date', 'invalid', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         } else if (dob >= today) {
             errors.push(FieldError('dob-date', 'dateInFuture', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
