@@ -10,7 +10,7 @@ const FieldError = (param, keyword, resourcePath, contentCtx = {}, language = 'e
         init18next();
     }
 
-    i18next.changeLanguage(language);
+    void i18next.changeLanguage(language);
     const key = `errors.${param}.${keyword}`;
     const errorPath = `${resourcePath.replace('/', '.')}.${key}`;
 
@@ -22,7 +22,7 @@ const FieldError = (param, keyword, resourcePath, contentCtx = {}, language = 'e
 };
 
 const generateErrors = (errs, ctx, formdata, errorPath, language = 'en') => {
-    i18next.changeLanguage(language);
+    void i18next.changeLanguage(language);
     const contentCtx = assign(
         {},
         sanitizeInput(formdata),
