@@ -15,14 +15,13 @@ class ForeignDeathCertTranslation extends ValidationStep {
     next(req, ctx) {
         const journeyMap = new JourneyMap(req.session.journey);
         const formData = req.session.form;
-        const ihtToggle = featureToggle.isEnabled(req.session.featureToggles, 'ft_stop_ihtonline');
         const checkData = isEmpty(formData.iht) || (formData.iht.method === 'optionOnline' && isEmpty(formData.iht.identifier));
-        const withPaper = ihtToggle && formData.iht && formData.iht.method === 'optionPaper';
+        const withPaper = formData.iht && formData.iht.method === 'optionPaper';
         if (featureToggle.isEnabled(req.session.featureToggles, 'ft_excepted_estates') && ExceptedEstateDod.afterEeDodThreshold(ctx['dod-date'])) {
             return journeyMap.getNextStepByName('CalcCheck');
         } else if (featureToggle.isEnabled(req.session.featureToggles, 'ft_excepted_estates') && ExceptedEstateDod.beforeEeDodThreshold(ctx['dod-date'])) {
             return journeyMap.getNextStepByName('IhtEstateForm');
-        } else if (featureToggle.isEnabled(req.session.featureToggles, 'ft_stop_ihtonline') && checkData) {
+        } else if (checkData) {
             formData.iht = {method: 'optionPaper'};
             return journeyMap.getNextStepByName('IhtPaper');
         } else if (withPaper) {

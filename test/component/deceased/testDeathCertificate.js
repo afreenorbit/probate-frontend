@@ -67,22 +67,6 @@ describe('death-certificate-interim', () => {
             testWrapper.testErrors(done, {}, 'required');
         });
 
-        it(`test it redirects to iht method page for option death certificate: ${expectedNextUrlForIhtMethod}`, (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim');
-            const data = {
-                deathCertificate: 'optionDeathCertificate'
-            };
-            testWrapper.testRedirect(done, data, expectedNextUrlForIhtMethod);
-        });
-
-        it(`test it redirects to iht method page for option interim certificate: ${expectedNextUrlForIhtMethod}`, (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim');
-            const data = {
-                deathCertificate: 'optionInterimCertificate'
-            };
-            testWrapper.testRedirect(done, data, expectedNextUrlForIhtMethod);
-        });
-
         it(`test it redirects to estate valued for EE FT on: ${expectedNextUrlForEstateForm}`, (done) => {
             testWrapper = new TestWrapper('DeathCertificateInterim', {ft_excepted_estates: true});
 
@@ -113,7 +97,7 @@ describe('death-certificate-interim', () => {
         });
 
         it(`test it redirects to iht paper FT on but dod before EE dod threshold: ${expectedNextUrlForIhtPaper}`, (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('DeathCertificateInterim', {});
 
             const data = {
                 'dod-date': '2021-12-31',
@@ -122,7 +106,7 @@ describe('death-certificate-interim', () => {
             testWrapper.testRedirect(done, data, expectedNextUrlForIhtPaper);
         });
         it('test it redirects to iht method FT when IHT Identifier has value', (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('DeathCertificateInterim', {});
             const sessionData = {
                 iht: {
                     method: 'optionOnline',
@@ -139,7 +123,7 @@ describe('death-certificate-interim', () => {
         });
 
         it('test it redirects to iht paper FT when IHT Identifier has no value', (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('DeathCertificateInterim', {});
             const sessionData = {
                 iht: {
                     method: 'optionOnline'
@@ -155,7 +139,7 @@ describe('death-certificate-interim', () => {
         });
 
         it('test it redirects to iht paper FT when IHT method paper is selected', (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('DeathCertificateInterim', {});
             const sessionData = {
                 iht: {
                     method: 'optionPaper'
@@ -171,7 +155,7 @@ describe('death-certificate-interim', () => {
         });
 
         it(`test it redirects to iht paper FT on IHT empty: ${expectedNextUrlForIhtPaper}`, (done) => {
-            testWrapper = new TestWrapper('DeathCertificateInterim', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('DeathCertificateInterim', {});
             const sessionData = {
                 iht: {},
                 'dod-date': '2020-02-20',

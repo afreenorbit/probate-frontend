@@ -65,19 +65,6 @@ describe('english-foreign-death-cert', () => {
             testWrapper.testErrors(done, {}, 'required');
         });
 
-        it(`test it redirects to document uploads page: ${expectedNextUrlForIhtMethod}`, (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert');
-            const data = {
-                englishForeignDeathCert: 'optionYes'
-            };
-
-            testWrapper.agent.post('/prepare-session/featureToggles')
-                .send(ftValue)
-                .end(() => {
-                    testWrapper.testRedirect(done, data, expectedNextUrlForIhtMethod);
-                });
-        });
-
         it(`test it redirects to foreign death cert translated  page: ${expectedNextUrlForForeignDeathCertTranslation}`, (done) => {
             testWrapper = new TestWrapper('EnglishForeignDeathCert');
             const data = {
@@ -101,7 +88,7 @@ describe('english-foreign-death-cert', () => {
             testWrapper.testRedirect(done, data, expectedNextUrlForCalcCheck);
         });
         it(`test it redirects to IHT Paper for EE FT on: ${expectedNextUrlForIhtPaper}`, (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('EnglishForeignDeathCert', {});
 
             const data = {
                 'dod-date': '2021-12-31',
@@ -110,7 +97,7 @@ describe('english-foreign-death-cert', () => {
             testWrapper.testRedirect(done, data, expectedNextUrlForIhtPaper);
         });
         it('test it redirects to iht method FT when IHT Identifier has value', (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('EnglishForeignDeathCert', {});
 
             const sessionData = {
                 iht: {
@@ -127,7 +114,7 @@ describe('english-foreign-death-cert', () => {
                 });
         });
         it('test it redirects to iht method FT when IHT Identifier has no value', (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('EnglishForeignDeathCert', {});
 
             const sessionData = {
                 iht: {
@@ -143,7 +130,7 @@ describe('english-foreign-death-cert', () => {
                 });
         });
         it('test it redirects to iht method FT when IHT method is Paper', (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('EnglishForeignDeathCert', {});
 
             const sessionData = {
                 iht: {
@@ -159,7 +146,7 @@ describe('english-foreign-death-cert', () => {
                 });
         });
         it('test it redirects to iht method FT when IHT is empty', (done) => {
-            testWrapper = new TestWrapper('EnglishForeignDeathCert', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('EnglishForeignDeathCert', {});
 
             const sessionData = {
                 iht: {},
