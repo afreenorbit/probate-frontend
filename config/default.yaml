@@ -11,7 +11,6 @@ featureToggles:
     lastName: 'Frontend'
     key: 'LAUNCHDARKLY_USER_KEY'
   ft_pcq: 'probate-pcq'
-  ft_newfee_register_code: 'probate-newfee-register-code'
   ft_excepted_estates: 'probate-excepted-estates'
   ft_will_condition : 'probate-will-condition'
   ft_stop_ihtonline : 'probate-stop-ihtonline'
