@@ -5,7 +5,6 @@ const get = require('lodash').get;
 const ServiceMapper = require('app/utils/ServiceMapper');
 const {v4: uuidv4} = require('uuid');
 const logger = require('app/components/logger')('Init');
-const featureToggle = new (require('app/utils/FeatureToggle'))();
 const AsyncFetch = require('app/utils/AsyncFetch');
 const FormatUrl = require('app/utils/FormatUrl');
 
@@ -29,8 +28,7 @@ const completeEqualityTask = (params) => {
 
                     formData.post(params.req.session.authToken, params.req.session.serviceAuthorization, params.req.session.form.ccdCase.id, params.req.session.form);
 
-                    featureToggle.callCheckToggle(params.req, params.res, params.next, params.res.locals.launchDarkly,
-                        'ft_pcq_token', featureToggle.toggleFeature);
+                    params.next();
 
                 } else {
                     pcqDown(params, formData);
