@@ -35,13 +35,13 @@ class DeceasedDod extends DateStep {
             (day && (day < 1 || day > 31)) ||
             (month && (month < 1 || month > 12)) ||
             (year && (year < 1000 || year > 9999));
-        const isNonNumeric = isNaN(Number(day)) || isNaN(Number(month)) || isNaN(Number(year));
+        const isNonNumeric = Number.isNaN(Number(day)) || Number.isNaN(Number(month)) || Number.isNaN(Number(year));
 
         if (missingFields.length === 2) {
             errors.push(FieldError(`dod-${missingFields.join('-')}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         } else if (missingFields.length === 1) {
             errors.push(FieldError(`dod-${missingFields[0]}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
-        } else if (isNonNumeric || isDateOutOfRange || isNaN(dod.getTime()) || !DateValidation.isPositive([day, month, year])) {
+        } else if (isNonNumeric || isDateOutOfRange || Number.isNaN(dod.getTime()) || !DateValidation.isPositive([day, month, year])) {
             errors.push(FieldError('dod-date', 'invalid', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         } else if (dod > today) {
             errors.push(FieldError('dod-date', 'dateInFuture', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
