@@ -5,6 +5,9 @@ const superagent = require('superagent');
 const AsyncFetch = require('app/utils/AsyncFetch');
 
 class Document extends Service {
+    /**
+     * @returns {any} the superagent request, which callers chain with .then()
+     */
     post(userId, uploadedDocument, authToken, serviceAuthorization) {
         this.log('Post document');
         const path = this.config.documentUpload.paths.upload;
