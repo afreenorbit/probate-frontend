@@ -4,7 +4,6 @@ const {get} = require('lodash');
 const FeesLookup = require('app/services/FeesLookup');
 const config = require('config');
 const logger = require('app/components/logger')('Init');
-const featureToggle = require('app/utils/FeatureToggle');
 
 class FeesCalculator {
 
@@ -12,7 +11,7 @@ class FeesCalculator {
         this.endpoint = endpoint;
         this.sessionId = sessionId;
         this.issuesData = config.services.feesRegister.issuesData;
-        this.copiesData = config.services.feesRegister.newfee_copiesData;
+        this.copiesData = config.services.feesRegister.newfee2026_copiesData;
         this.issuesDataIhtMinAmount = null;
         this.feesLookup = new FeesLookup(this.endpoint, sessionId);
     }
@@ -24,9 +23,6 @@ class FeesCalculator {
 
         this.issuesData = config.services.feesRegister.newfee_issuesData;
         this.issuesDataIhtMinAmount = config.services.feesRegister.newfee_issuesDataIhtMinAmount;
-        if (featureToggle.isEnabled(featureToggles, 'ft_probate_fee_increase_2026')) {
-            this.copiesData = config.services.feesRegister.newfee2026_copiesData;
-        }
         return createCallsRequired(formdata, headers, featureToggles, this.feesLookup, this.issuesData, this.copiesData, this.issuesDataIhtMinAmount);
     }
 }

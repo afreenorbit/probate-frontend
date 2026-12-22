@@ -14,7 +14,6 @@ featureToggles:
   ft_excepted_estates: 'probate-excepted-estates'
   ft_will_condition : 'probate-will-condition'
   ft_stop_ihtonline : 'probate-stop-ihtonline'
-  ft_probate_fee_increase_2026 : 'probate-fee-increase-2026'
   appwideToggles: []
 # overrides featureToggles to e.g. switch off in pipeline/locally
 configFeatureToggles:
