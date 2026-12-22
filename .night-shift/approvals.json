@@ -2,5 +2,93 @@
   "environments": [
     "demo"
   ],
-  "flags": []
+  "flags": [
+    {
+      "name": "ft_pcq_token",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 20,
+      "legacyTests": [
+        "token toggle disabled redirect if journey is intestacy and a none of the other conditions apply"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_newfee_register_code",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 75,
+      "legacyTests": [
+        "should pass the old issuesData when the feature toggle is off",
+        "should calculate probate fees for iht < £5000 and both sets of copies"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_probate_fee_increase_2026",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 135,
+      "legacyTests": [
+        "should return true when the ft_probate-fee-increase_2026 toggle is false",
+        "should return false when the ft_probate-fee-increase_2026 toggle is not set",
+        "test right content loaded on the page with the ft_probate_fee_increase_2026 toggle OFF"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_stop_ihtonline",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 200,
+      "legacyTests": [
+        "death-certificate-interim Verify Content, Errors and Redirection test it redirects to iht method page for option death certificate: /iht-method",
+        "death-certificate-interim Verify Content, Errors and Redirection test it redirects to iht method page for option interim certificate: /iht-method",
+        "english-foreign-death-cert Verify Content, Errors and Redirection test it redirects to document uploads page: /iht-method",
+        "foreign-death-cert-translation Verify Content, Errors and Redirection test it redirects to iht method page: /iht-method"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_pcq",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 265,
+      "legacyTests": [
+        "PCQ feature toggle is OFF [PROBATE] should redirect to Task List",
+        "PCQ feature toggle is OFF [INTESTACY] should redirect to Summary"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    }
+  ]
 }
