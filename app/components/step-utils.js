@@ -5,7 +5,7 @@ const {mapValues, get} = require('lodash');
 const JourneyMap = require('app/core/JourneyMap');
 
 const commonContent = (language = 'en') => {
-    i18next.changeLanguage(language);
+    void i18next.changeLanguage(language);
     const common = require(`app/resources/${language}/translation/common`);
     return mapValues(common, (value, key) => i18next.t(`common.${key}`));
 };
