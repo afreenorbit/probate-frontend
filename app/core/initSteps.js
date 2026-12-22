@@ -51,7 +51,7 @@ const initSteps = (stepLocations, language = 'en') => {
 const initI18Next = () => {
     const content = requireDir(module, '../', {include: /resources/});
     i18next.createInstance();
-    i18next.init(content, (err) => {
+    void i18next.init(content, (err) => {
         if (err) {
             logger.error(err);
         }
