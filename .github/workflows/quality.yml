@@ -1,0 +1,40 @@
+name: Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+      - run: corepack enable && yarn install --immutable
+        env:
+          YARN_ENABLE_SCRIPTS: "false"
+      - name: Unit and component tests with coverage
+        env:
+          LOG_LEVEL: error
+        run: yarn test:coverage --reporter dot
+      # Only main and this repository's own pull requests are scanned: a pull request from a fork never gets the token.
+      # The arguments replace HMCTS's own server settings in sonar-project.properties, which stays as it was.
+      - name: SonarQube scan and quality gate
+        if: >-
+          ${{ github.ref == 'refs/heads/main'
+          || github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: SonarSource/sonarqube-scan-action@c7ee0f9df90b7aa20e8dcf9695dcfe2e7da5b4f2 # v7.2.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=afreenorbit
+            -Dsonar.projectKey=afreenorbit_probate-frontend
+            -Dsonar.qualitygate.wait=true
