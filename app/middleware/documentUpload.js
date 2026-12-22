@@ -8,7 +8,7 @@ const Document = require('app/services/Document');
 const ServiceMapper = require('app/utils/ServiceMapper');
 
 const storage = multer.memoryStorage();
-const upload = multer({storage: storage});
+const upload = multer({storage: storage, limits: {fileSize: config.documentUpload.maxSizeBytes}});
 const documentUpload = new DocumentUpload();
 
 const getDocument = () => upload.single('file');
