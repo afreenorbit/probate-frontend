@@ -47,5 +47,9 @@ describe('updateLookupFormattedAddress()', () => {
         expect(output).to.equal(APOSTROPHE_NAME_TEST_UPDATED_FORMAT_1);
         done();
     });
-
+    it('should remove whitespace around consecutive commas', (done) => {
+        const output = stringUtils.updateLookupFormattedAddress('A , ,  B ,\t C', 'ZZ1 1ZZ');
+        expect(output).to.equal('A,,B,C');
+        done();
+    });
 });
