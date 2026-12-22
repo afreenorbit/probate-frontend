@@ -62,13 +62,6 @@ describe('foreign-death-cert-translation', () => {
             testWrapper.testErrors(done, {}, 'required');
         });
 
-        it(`test it redirects to iht method page: ${expectedNextUrlForIhtMethod}`, (done) => {
-            const data = {
-                foreignDeathCertTranslation: 'optionYes'
-            };
-            testWrapper.testRedirect(done, data, expectedNextUrlForIhtMethod);
-        });
-
         it(`test it DOES NOT redirects to estate valued for EE FT on: ${expectedNextUrlForEstateForm}`, (done) => {
             testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_excepted_estates: true});
 
@@ -80,7 +73,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it(`test it redirects to IHT paper for EE FT on: ${expectedNextUrlForIhtPaper}`, (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
 
             const data = {
                 'dod-date': '2021-12-31',
@@ -90,7 +83,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it('test it redirects to IHT method for EE FT when IHT Identifier has value', (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
             const sessionData = {
                 iht: {
                     method: 'optionOnline',
@@ -107,7 +100,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it('test it redirects to IHT paper for EE FT when IHT Identifier has no value', (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
             const sessionData = {
                 iht: {
                     method: 'optionOnline',
@@ -123,7 +116,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it('test it redirects to IHT paper for EE FT when IHT paper method', (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
             const sessionData = {
                 iht: {
                     method: 'optionPaper',
@@ -139,7 +132,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it('test it redirects to IHT paper for EE FT when IHT is null', (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
 
             const sessionData = {
                 iht: {},
@@ -154,7 +147,7 @@ describe('foreign-death-cert-translation', () => {
         });
 
         it('test it DOES NOT redirects to estate valued for EE FT ', (done) => {
-            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {ft_stop_ihtonline: true});
+            testWrapper = new TestWrapper('ForeignDeathCertTranslation', {});
 
             const data = {
                 'dod-date': '2021-12-31',

@@ -16,9 +16,8 @@ class EnglishForeignDeathCert extends ValidationStep {
     getContextData(req) {
         const ctx = super.getContextData(req);
         const formData = req.session.form;
-        const ihtToggle = featureToggle.isEnabled(req.session.featureToggles, 'ft_stop_ihtonline');
-        ctx.checkData = ihtToggle && (isEmpty(formData.iht) || (formData.iht.method === 'optionOnline' && isEmpty(formData.iht.identifier)));
-        ctx.withPaper = ihtToggle && formData.iht && formData.iht.method === 'optionPaper';
+        ctx.checkData = isEmpty(formData.iht) || (formData.iht.method === 'optionOnline' && isEmpty(formData.iht.identifier));
+        ctx.withPaper = formData.iht && formData.iht.method === 'optionPaper';
         return ctx;
     }
     next(req, ctx) {

@@ -13,7 +13,6 @@ featureToggles:
   ft_pcq: 'probate-pcq'
   ft_excepted_estates: 'probate-excepted-estates'
   ft_will_condition : 'probate-will-condition'
-  ft_stop_ihtonline : 'probate-stop-ihtonline'
   appwideToggles: []
 # overrides featureToggles to e.g. switch off in pipeline/locally
 configFeatureToggles:
