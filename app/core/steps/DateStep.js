@@ -23,9 +23,9 @@ class DateStep extends ValidationStep {
         dateNames.forEach((dateName) => {
             const [day, month, year] = [`${dateName}-day`, `${dateName}-month`, `${dateName}-year`];
 
-            ctx[day] = ctx[day] ? parseInt(ctx[day]) : ctx[day];
-            ctx[month] = ctx[month] ? parseInt(ctx[month]) : ctx[month];
-            ctx[year] = ctx[year] ? parseInt(ctx[year]) : ctx[year];
+            ctx[day] = ctx[day] ? Number.parseInt(ctx[day]) : ctx[day];
+            ctx[month] = ctx[month] ? Number.parseInt(ctx[month]) : ctx[month];
+            ctx[year] = ctx[year] ? Number.parseInt(ctx[year]) : ctx[year];
 
             const date = moment(`${ctx[day]}/${ctx[month]}/${ctx[year]}`, config.dateFormat).parseZone();
 
