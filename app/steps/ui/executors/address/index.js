@@ -16,7 +16,7 @@ class ExecutorAddress extends AddressStep {
         const ctx = super.getContextData(req);
         const formdata = req.session.form;
         ctx.caseType = caseTypes.getCaseType(req.session);
-        const paramIndex = req.params && !isNaN(req.params[0]) ? parseInt(req.params[0]) : null;
+        const paramIndex = req.params && !Number.isNaN(Number(req.params[0])) ? Number.parseInt(req.params[0]) : null;
         if (paramIndex !== null) {
             ctx.index = paramIndex;
             req.session.indexPosition = ctx.index;
