@@ -22,10 +22,8 @@ class FeesCalculator {
             authToken: authToken
         };
 
-        if (featureToggle.isEnabled(featureToggles, 'ft_newfee_register_code')) {
-            this.issuesData = config.services.feesRegister.newfee_issuesData;
-            this.issuesDataIhtMinAmount = config.services.feesRegister.newfee_issuesDataIhtMinAmount;
-        }
+        this.issuesData = config.services.feesRegister.newfee_issuesData;
+        this.issuesDataIhtMinAmount = config.services.feesRegister.newfee_issuesDataIhtMinAmount;
         if (featureToggle.isEnabled(featureToggles, 'ft_probate_fee_increase_2026')) {
             this.copiesData = config.services.feesRegister.newfee2026_copiesData;
         }

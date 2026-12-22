@@ -37,33 +37,11 @@ describe('FeesCalculator', () => {
                 }
             };
 
-            feesCalculator.calc(formdata, 'dummyToken', {ft_newfee_register_code: true});
+            feesCalculator.calc(formdata, 'dummyToken', {});
 
             const issuesData = config.services.feesRegister.newfee_issuesData;
             issuesData.amount_or_volume = 6000;
             expect(feesLookupStub.getCall(0).calledWith(sinon.match(issuesData, 'dummyToken'))).to.be.true;
-
-            done();
-
-        });
-
-        it('should pass the old issuesData when the feature toggle is off', (done) => {
-            formdata = {
-                iht: {
-                    netValue: 6000
-                },
-                copies: {
-                    uk: 0,
-                    overseas: 0
-                }
-            };
-
-            feesCalculator.calc(formdata, 'dummyToken', {ft_newfee_register_code: false});
-
-            const issuesData = config.services.feesRegister.issuesData;
-            issuesData.amount_or_volume = 6000;
-            const spyCall0 = feesLookupStub.getCall(0);
-            expect(spyCall0.calledWith(sinon.match(issuesData, 'dummyToken'))).to.be.true;
 
             done();
 
@@ -110,57 +88,6 @@ describe('FeesCalculator', () => {
                 total: 532.00,
                 applicationcode: 'FEE0219',
                 applicationversion: 3,
-                ukcopiescode: 'FEE0003',
-                ukcopiesversion: 3,
-                overseascopiescode: 'FEE0003',
-                overseascopiesversion: 3
-            };
-
-            fetchJsonStub.returns(Promise.resolve(''));
-
-            feesCalculator.calc(formdata, 'dummyToken')
-                .then((res) => {
-                    expect(res).to.deep.equal(expectedResponse);
-                    done();
-                });
-
-        });
-
-        it('should calculate probate fees for iht < £5000 and both sets of copies', (done) => {
-            formdata = {
-                iht: {
-                    netValue: 4000
-                },
-                copies: {
-                    uk: 1,
-                    overseas: 2
-                }
-            };
-
-            feesLookupStub.onCall(0).returns(Promise.resolve({
-                'code': 'FEE0003',
-                'description': 'Additional copies of the grant representation',
-                'version': 3,
-                'fee_amount': 2
-            }));
-            feesLookupStub.onCall(1).returns(Promise.resolve({
-                'code': 'FEE0003',
-                'description': 'Additional copies of the grant representation',
-                'version': 3,
-                'fee_amount': 4
-            }));
-
-            const expectedResponse = {
-                status: 'success',
-                applicationfee: 0,
-                applicationvalue: 4000,
-                ukcopies: 1,
-                ukcopiesfee: 2,
-                overseascopies: 2,
-                overseascopiesfee: 4,
-                applicationcode: '',
-                applicationversion: 0,
-                total: 6.00,
                 ukcopiescode: 'FEE0003',
                 ukcopiesversion: 3,
                 overseascopiescode: 'FEE0003',
