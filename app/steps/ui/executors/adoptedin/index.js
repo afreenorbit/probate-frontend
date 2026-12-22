@@ -15,8 +15,8 @@ class CoApplicantAdoptedIn extends ValidationStep {
     getContextData(req) {
         const formdata = req.session.form;
         const ctx = super.getContextData(req);
-        if (req.params && !isNaN(req.params[0])) {
-            ctx.index = parseInt(req.params[0]);
+        if (req.params && !Number.isNaN(Number(req.params[0]))) {
+            ctx.index = Number.parseInt(req.params[0]);
         } else {
             const executorsWrapper = new ExecutorsWrapper(formdata.executors);
             ctx.index = executorsWrapper.getNextIndex();
