@@ -2,7 +2,7 @@
 
 const ValidationStep = require('app/core/steps/ValidationStep');
 const FormatName = require('app/utils/FormatName');
-const ExecutorsWrapper = require('../../../../wrappers/Executors');
+const CoApplicantIndex = require('../../../../utils/CoApplicantIndex');
 const pageUrl = '/parent-die-before';
 
 class ParentDieBefore extends ValidationStep {
@@ -23,13 +23,7 @@ class ParentDieBefore extends ValidationStep {
     getContextData(req) {
         const formdata = req.session.form;
         const ctx = super.getContextData(req);
-        if (req.params && !isNaN(req.params[0])) {
-            ctx.index = parseInt(req.params[0]);
-        } else {
-            const executorsWrapper = new ExecutorsWrapper(formdata.executors);
-            ctx.index = executorsWrapper.getNextIndex();
-            ctx.redirect = `${pageUrl}/${ctx.index}`;
-        }
+        CoApplicantIndex.setIndex(req, ctx, pageUrl);
         ctx.relationshipToDeceased = ctx.list?.[ctx.index]?.coApplicantRelationshipToDeceased;
         ctx.deceasedName = FormatName.format(formdata.deceased);
         return ctx;
