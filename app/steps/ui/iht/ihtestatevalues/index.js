@@ -26,8 +26,8 @@ class IhtEstateValues extends ValidationStep {
             errors.push(FieldError('estateNetValueField', 'invalidInteger', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         }
 
-        ctx.estateGrossValue = parseFloat(numeral(ctx.estateGrossValueField).format('0.00'));
-        ctx.estateNetValue = parseFloat(numeral(ctx.estateNetValueField).format('0.00'));
+        ctx.estateGrossValue = Number.parseFloat(numeral(ctx.estateGrossValueField).format('0.00'));
+        ctx.estateNetValue = Number.parseFloat(numeral(ctx.estateNetValueField).format('0.00'));
 
         if (typeof ctx.estateNetQualifyingValueField === 'undefined' && ctx.estateNetQualifyingValue) {
             ctx.estateNetQualifyingValueField = '';
@@ -36,7 +36,7 @@ class IhtEstateValues extends ValidationStep {
             if (!IhtEstateValuesUtil.isPositiveInteger(ctx.estateNetQualifyingValueField)) {
                 errors.push(FieldError('estateNetQualifyingValueField', 'invalidInteger', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
             }
-            ctx.estateNetQualifyingValue = parseFloat(numeral(ctx.estateNetQualifyingValueField).format('0.00'));
+            ctx.estateNetQualifyingValue = Number.parseFloat(numeral(ctx.estateNetQualifyingValueField).format('0.00'));
             if (ctx.estateNetQualifyingValue > ctx.estateNetValue || ctx.estateNetQualifyingValue > ctx.estateGrossValue) {
                 errors.push(FieldError('estateNetQualifyingValueField', 'netQualifyingValueGreater', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
             }
