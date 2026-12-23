@@ -30,18 +30,11 @@ class DeceasedDod extends DateStep {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        const missingFields = ['day', 'month', 'year'].filter(f => typeof ctx[`dod-${f}`] === 'undefined' || ctx[`dod-${f}`] === null || ctx[`dod-${f}`] === '');
-        const isDateOutOfRange =
-            (day && (day < 1 || day > 31)) ||
-            (month && (month < 1 || month > 12)) ||
-            (year && (year < 1000 || year > 9999));
-        const isNonNumeric = Number.isNaN(Number(day)) || Number.isNaN(Number(month)) || Number.isNaN(Number(year));
+        const {missingFields, isOutOfRange, isNonNumeric} = DateValidation.checkDateParts(ctx, 'dod');
 
-        if (missingFields.length === 2) {
+        if (missingFields.length === 1 || missingFields.length === 2) {
             errors.push(FieldError(`dod-${missingFields.join('-')}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
-        } else if (missingFields.length === 1) {
-            errors.push(FieldError(`dod-${missingFields[0]}`, 'required', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
-        } else if (isNonNumeric || isDateOutOfRange || Number.isNaN(dod.getTime()) || !DateValidation.isPositive([day, month, year])) {
+        } else if (isNonNumeric || isOutOfRange || Number.isNaN(dod.getTime()) || !DateValidation.isPositive([day, month, year])) {
             errors.push(FieldError('dod-date', 'invalid', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         } else if (dod > today) {
             errors.push(FieldError('dod-date', 'dateInFuture', this.resourcePath, this.generateContent({}, {}, session.language), session.language));

@@ -22,7 +22,7 @@ class ProbateEstateValues extends ValidationStep {
             ctx.dateOfDeath = ExceptedEstateDod.afterEeDodThreshold(formData.deceased['dod-date']);
         }
         if (ctx.netValueField!== null && typeof ctx.netValueField!== 'undefined') {
-            ctx.netValue = parseFloat(numeral(ctx.netValueField).format('0.00'));
+            ctx.netValue = Number.parseFloat(numeral(ctx.netValueField).format('0.00'));
             const formdata = req.session.form;
             if (featureToggle.isEnabled(req.session.featureToggles, 'ft_excepted_estates') && ExceptedEstateDod.afterEeDodThreshold(get(formdata, 'deceased.dod-date'))) {
                 ctx.lessThanOrEqualToAssetsThreshold = true;
@@ -41,8 +41,8 @@ class ProbateEstateValues extends ValidationStep {
         if (!IhtEstateValuesUtil.isPositiveInteger(ctx.netValueField)) {
             errors.push(FieldError('netValueField', 'invalidInteger', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
         }
-        ctx.grossValue = parseFloat(numeral(ctx.grossValueField).format('0.00'));
-        ctx.netValue = parseFloat(numeral(ctx.netValueField).format('0.00'));
+        ctx.grossValue = Number.parseFloat(numeral(ctx.grossValueField).format('0.00'));
+        ctx.netValue = Number.parseFloat(numeral(ctx.netValueField).format('0.00'));
 
         if (ctx.netValue > ctx.grossValue) {
             errors.push(FieldError('netValueField', 'netValueGreaterThanGross', this.resourcePath, this.generateContent({}, {}, session.language), session.language));

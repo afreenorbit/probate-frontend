@@ -24,8 +24,8 @@ class CoApplicantName extends ValidationStep {
         const ctx = super.getContextData(req);
         const formdata = req.session.form;
         ctx.applicantRelationshipToDeceased = get(formdata, 'applicant.relationshipToDeceased');
-        if (req.params && !isNaN(req.params[0])) {
-            ctx.index = parseInt(req.params[0]);
+        if (req.params && !Number.isNaN(Number(req.params[0]))) {
+            ctx.index = Number.parseInt(req.params[0]);
         } else {
             ctx.index = this.recalcIndex(ctx, formdata);
             ctx.redirect = `${pageUrl}/${ctx.index}`;

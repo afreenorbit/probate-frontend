@@ -44,7 +44,7 @@ class AdditionalExecutorInvite {
                                 emailSent: true
                             };
                             assign(
-                                formdata.executors.list.find(execList => execList.id === parseInt(execResult.id)),
+                                formdata.executors.list.find(execList => execList.id === Number.parseInt(execResult.id)),
                                 sanitizeInput(result)
                             );
                         });
