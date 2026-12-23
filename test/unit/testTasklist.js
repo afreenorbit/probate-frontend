@@ -46,7 +46,6 @@ describe('Tasklist', () => {
                             lastModifiedDate: '2020-01-01'
                         }
                     },
-                    featureToggles: {'ft_will_condition': false}
                 },
                 query: {}
             };
@@ -79,50 +78,6 @@ describe('Tasklist', () => {
                 assert.equal(ctx.ExecutorsTask.nextURL, steps[journeyMap.taskList().ExecutorsTask.firstStep].getUrlWithContext(ctx));
             });
 
-            it('Updates the context: DeceasedTask complete, ExecutorsTask not started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    deceased: completedForm.deceased,
-                    will: completedForm.will,
-                    iht: completedForm.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedForm.documents.uploads
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.DeceasedTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'notStarted');
-                assert.equal(ctx.ExecutorsTask.nextURL, steps[journeyMap.taskList().ExecutorsTask.firstStep].getUrlWithContext(ctx));
-            });
-
-            it('Updates the context: DeceasedTask complete, ExecutorsTask started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    deceased: completedForm.deceased,
-                    will: completedForm.will,
-                    iht: completedForm.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedForm.documents.uploads
-                    },
-                    applicant: {
-                        firstName: completedForm.applicant.firstName,
-                        lastName: completedForm.applicant.lastName
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'started');
-                assert.equal(ctx.ExecutorsTask.nextURL, journeyMap.nextStep(steps.ApplicantName, formdata.will).getUrlWithContext(ctx));
-            });
-
             it('Updates the context: DeceasedTask & ExecutorsTask started (ExecutorsTask blocked)', () => {
                 const formdata = {
                     language: {bilingual: 'optionNo'},
@@ -140,33 +95,6 @@ describe('Tasklist', () => {
                 assert.equal(ctx.DeceasedTask.status, 'started');
                 assert.equal(ctx.DeceasedTask.nextURL, journeyMap.nextStep(steps.DeceasedName, ctx).getUrlWithContext(ctx));
                 assert.equal(ctx.ExecutorsTask.status, 'started');
-            });
-
-            it('Updates the context: Review and confirm not started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    will: completedForm.will,
-                    iht: completedForm.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedForm.documents.uploads
-                    },
-                    applicant: completedForm.applicant,
-                    deceased: completedForm.deceased,
-                    executors: completedForm.executors,
-                    equality: {
-                        pcqId: 'dummy_id'
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.ReviewAndConfirmTask.status, 'notStarted');
-                assert.equal(ctx.ReviewAndConfirmTask.nextURL, steps[journeyMap.taskList().ReviewAndConfirmTask.firstStep].getUrlWithContext(ctx));
             });
 
             it('Updates the context: Review and confirm complete (Single Applicants)', () => {
@@ -326,7 +254,6 @@ describe('Tasklist', () => {
                         ccdCase: {},
                     },
                 },
-                featureToggles: {'ft_will_condition': true},
                 query: {}
             };
 
@@ -362,50 +289,6 @@ describe('Tasklist', () => {
                 assert.equal(ctx.ExecutorsTask.nextURL, steps[journeyMap.taskList().ExecutorsTask.firstStep].getUrlWithContext(ctx));
             });
 
-            it('Updates the context: DeceasedTask complete, ExecutorsTask not started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    deceased: completedFormWillConditionOn.deceased,
-                    will: completedFormWillConditionOn.will,
-                    iht: completedFormWillConditionOn.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedFormWillConditionOn.documents.uploads
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.DeceasedTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'notStarted');
-                assert.equal(ctx.ExecutorsTask.nextURL, steps[journeyMap.taskList().ExecutorsTask.firstStep].getUrlWithContext(ctx));
-            });
-
-            it('Updates the context: DeceasedTask complete, ExecutorsTask started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    deceased: completedFormWillConditionOn.deceased,
-                    will: completedFormWillConditionOn.will,
-                    iht: completedFormWillConditionOn.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedFormWillConditionOn.documents.uploads
-                    },
-                    applicant: {
-                        firstName: completedFormWillConditionOn.applicant.firstName,
-                        lastName: completedFormWillConditionOn.applicant.lastName
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'started');
-                assert.equal(ctx.ExecutorsTask.nextURL, journeyMap.nextStep(steps.ApplicantName, formdata.will).getUrlWithContext(ctx));
-            });
-
             it('Updates the context: DeceasedTask & ExecutorsTask started (ExecutorsTask blocked)', () => {
                 const formdata = {
                     language: {bilingual: 'optionNo'},
@@ -423,33 +306,6 @@ describe('Tasklist', () => {
                 assert.equal(ctx.DeceasedTask.status, 'started');
                 assert.equal(ctx.DeceasedTask.nextURL, journeyMap.nextStep(steps.DeceasedName, ctx).getUrlWithContext(ctx));
                 assert.equal(ctx.ExecutorsTask.status, 'started');
-            });
-
-            it('Updates the context: Review and confirm not started', () => {
-                const formdata = {
-                    language: {bilingual: 'optionNo'},
-                    will: completedFormWillConditionOn.will,
-                    iht: completedFormWillConditionOn.iht,
-                    documentupload: {},
-                    documents: {
-                        uploads: completedFormWillConditionOn.documents.uploads
-                    },
-                    applicant: completedFormWillConditionOn.applicant,
-                    deceased: completedFormWillConditionOn.deceased,
-                    executors: completedFormWillConditionOn.executors,
-                    equality: {
-                        pcqId: 'dummy_id'
-                    }
-                };
-                req.session.form = formdata;
-                ctx = taskList.getContextData(req);
-
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.DeceasedTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.status, 'complete');
-                assert.equal(ctx.ExecutorsTask.checkYourAnswersLink, steps.Summary.getUrlWithContext(ctx));
-                assert.equal(ctx.ReviewAndConfirmTask.status, 'notStarted');
-                assert.equal(ctx.ReviewAndConfirmTask.nextURL, steps[journeyMap.taskList().ReviewAndConfirmTask.firstStep].getUrlWithContext(ctx));
             });
 
             it('Updates the context: Review and confirm complete (Single Applicants)', () => {

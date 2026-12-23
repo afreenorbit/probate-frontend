@@ -11,7 +11,6 @@ const FormatName = require('app/utils/FormatName');
 const CheckAnswersSummaryJSONObjectBuilder = require('app/utils/CheckAnswersSummaryJSONObjectBuilder');
 const checkAnswersSummaryJSONObjBuilder = new CheckAnswersSummaryJSONObjectBuilder();
 const AssetsThreshold = require('app/utils/AssetsThreshold');
-const featureToggle = require('app/utils/FeatureToggle');
 const exceptedEstateDod = require('app/utils/ExceptedEstateDod');
 const IhtEstateValuesUtil = require('app/utils/IhtEstateValuesUtil');
 const moment = require('moment');
@@ -68,9 +67,6 @@ class Summary extends Step {
         if (ctx) {
             fields.userLoggedIn = {
                 value: ctx.userLoggedIn ? ctx.userLoggedIn.toString() : 'true'
-            };
-            fields.featureToggles = {
-                value: ctx.featureToggles
             };
             fields.isGaEnabled = {
                 value: ctx.isGaEnabled.toString()
@@ -252,8 +248,6 @@ class Summary extends Step {
         ctx.session = req.session;
         ctx.authToken = req.authToken;
 
-        this.setToggleOnContext(ctx, req);
-
         this.ctx = this.getExceptedEstatesContext(ctx, formdata);
 
         return ctx;
@@ -268,12 +262,6 @@ class Summary extends Step {
             ctx.withinNetQualifyingRange = IhtEstateValuesUtil.withinRange(formdata.iht.estateNetQualifyingValue);
         }
         return ctx;
-    }
-
-    setToggleOnContext(ctx, req) {
-        if (featureToggle.isEnabled(req.session.featureToggles, 'ft_will_condition')) {
-            ctx.featureToggles = req.session.featureToggles;
-        }
     }
 
     renderPage(res, html) {

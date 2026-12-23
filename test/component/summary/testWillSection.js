@@ -14,7 +14,7 @@ describe('summary-will-section', () => {
 
     describe('Verify Content, Errors and Redirection', () => {
         it('test correct content loaded on the will section of the summary page, when no data is entered - FT ON', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/will-noDamage');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -35,7 +35,7 @@ describe('summary-will-section', () => {
                 });
         });
         it('test correct content and data loaded on the will section of the summary page, when section is complete', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/will');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -66,7 +66,7 @@ describe('summary-will-section', () => {
                 });
         });
         it('test correct content and data loaded on the will section of the summary page, when section is complete - WELSH', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/will');
             sessionData.ccdCase = {
                 state: 'Pending',

@@ -1,14 +1,12 @@
 'use strict';
 
 const TestWrapper = require('test/util/TestWrapper');
-const TaskList = require('app/steps/ui/tasklist');
 const CodicilsNumber = require('app/steps/ui/will/codicilsnumber');
 const testCommonContent = require('test/component/common/testCommonContent.js');
 const caseTypes = require('app/utils/CaseTypes');
 
 describe('will-codicils', () => {
     let testWrapper;
-    const expectedNextUrlForTaskList = TaskList.getUrl();
     const expectedNextUrlForCodicilsNumber = CodicilsNumber.getUrl();
 
     beforeEach(() => {
@@ -40,14 +38,6 @@ describe('will-codicils', () => {
 
         it('test errors message displayed for missing data', (done) => {
             testWrapper.testErrors(done, {}, 'required');
-        });
-
-        it(`test it redirects to TaskList page: ${expectedNextUrlForTaskList}`, (done) => {
-            const data = {
-                codicils: 'optionNo'
-            };
-
-            testWrapper.testRedirect(done, data, expectedNextUrlForTaskList);
         });
 
         it(`test it redirects to Codicils Number page: ${expectedNextUrlForCodicilsNumber}`, (done) => {

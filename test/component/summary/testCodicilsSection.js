@@ -15,7 +15,7 @@ describe('summary-codicils-section', () => {
 
     describe('Verify Content, Errors and Redirection', () => {
         it('test correct content loaded on the codicils section of the summary page, when no data is entered - FT ON', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/codicils-noDamage');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -37,7 +37,7 @@ describe('summary-codicils-section', () => {
         });
 
         it('test correct content loaded on the codicils section of the summary page, when no data is entered - FT OFF', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: false});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/codicils-noDamage');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -58,7 +58,7 @@ describe('summary-codicils-section', () => {
                 });
         });
         it('test correct content and data loaded on the codicils section of the summary page, when section is complete - FT ON', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/codicils');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -93,7 +93,7 @@ describe('summary-codicils-section', () => {
                 });
         });
         it('test correct content and data loaded on the codicils section of the summary page, when section is complete WELSH - FT ON', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/codicils');
             sessionData.ccdCase = {
                 state: 'Pending',
@@ -129,7 +129,7 @@ describe('summary-codicils-section', () => {
                 });
         });
         it('test correct content and data loaded on the codicils section of the summary page, when section is complete - FT OFF', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: false});
+            testWrapper = new TestWrapper('Summary');
             sessionData = require('test/data/will/codicils');
             sessionData.ccdCase = {
                 state: 'Pending',

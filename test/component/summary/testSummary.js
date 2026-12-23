@@ -13,7 +13,7 @@ describe('summary', () => {
 
     describe('Verify Content, Errors and Redirection', () => {
         it('test content loaded on the page and documents uploaded', (done) => {
-            testWrapper = new TestWrapper('Summary', {ft_will_condition: true});
+            testWrapper = new TestWrapper('Summary');
             const sessionData = require('test/data/documentupload');
             sessionData.ccdCase = {
                 state: 'Pending',

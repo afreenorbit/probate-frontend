@@ -2,7 +2,6 @@
 
 const ValidationStep = require('app/core/steps/ValidationStep');
 const JourneyMap = require('app/core/JourneyMap');
-const featureToggle = require('app/utils/FeatureToggle');
 
 class WillCodicils extends ValidationStep {
 
@@ -12,14 +11,7 @@ class WillCodicils extends ValidationStep {
 
     next(req, ctx) {
         const journeyMap = new JourneyMap(req.session.journey);
-        if (featureToggle.isEnabled(req.session.featureToggles, 'ft_will_condition')) {
-            return journeyMap.nextStep(this, ctx);
-        }
-
-        if (ctx.codicils === 'optionNo') {
-            return journeyMap.getNextStepByName('TaskList');
-        }
-        return journeyMap.getNextStepByName('CodicilsNumber');
+        return journeyMap.nextStep(this, ctx);
     }
 
     nextStepUrl(req, ctx) {

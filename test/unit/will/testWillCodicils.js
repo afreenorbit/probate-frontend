@@ -54,8 +54,7 @@ describe('WillCodicils', () => {
                         caseType: 'gop'
                     },
                     featureToggles: {
-                        screening_questions: false,
-                        ft_will_condition: false
+                        screening_questions: false
                     },
                     caseType: 'gop'
                 },
@@ -72,23 +71,6 @@ describe('WillCodicils', () => {
             done();
         });
 
-        it('should return the url for the next step if there are no codicils', (done) => {
-            const req = {
-                session: {
-                    journey: journey,
-                    featureToggles: {
-                        ft_will_condition: false
-                    }
-                }
-            };
-            const ctx = {
-                codicils: 'optionNo'
-            };
-            const WillCodicils = steps.WillCodicils;
-            const nextStepUrl = WillCodicils.nextStepUrl(req, ctx);
-            expect(nextStepUrl).to.equal('/task-list');
-            done();
-        });
     });
 
     describe('nextStepUrl() for will condition toggle ON', () => {
@@ -100,8 +82,7 @@ describe('WillCodicils', () => {
                         caseType: 'gop'
                     },
                     featureToggles: {
-                        screening_questions: false,
-                        ft_will_condition: true
+                        screening_questions: false
                     },
                     caseType: 'gop'
                 },
@@ -123,8 +104,7 @@ describe('WillCodicils', () => {
                 session: {
                     journey: journey,
                     featureToggles: {
-                        screening_questions: false,
-                        ft_will_condition: true
+                        screening_questions: false
                     }
                 }
             };
