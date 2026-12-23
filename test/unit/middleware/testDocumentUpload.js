@@ -8,6 +8,9 @@ const rewire = require('rewire');
 const documentUploadMiddleware = rewire('app/middleware/documentUpload');
 const DocumentUpload = require('app/utils/DocumentUpload');
 const FormData = require('app/services/FormData');
+const config = require('config');
+const express = require('express');
+const request = require('supertest');
 
 describe('DocumentUploadMiddleware', () => {
     describe('getDocument()', () => {
@@ -116,6 +119,68 @@ describe('DocumentUploadMiddleware', () => {
             expect(req.session.form.documents.error).to.equal('invalidFileType');
             expect(next.calledOnce).to.equal(true);
             done();
+        });
+    });
+
+    describe('a file over the size limit', () => {
+        const pdfOfSize = (bytes) => Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(bytes)]);
+        const pdf = {filename: 'will.pdf', contentType: 'application/pdf'};
+        let form;
+        let app;
+
+        beforeEach(() => {
+            form = {ccdCase: {id: 1234}};
+            app = express();
+            app.use((req, res, next) => {
+                req.session = {language: 'en', form};
+                req.log = {info: sinon.spy(), error: sinon.spy()};
+                next();
+            });
+            app.post(
+                '/document-upload',
+                documentUploadMiddleware.getDocument(),
+                documentUploadMiddleware.uploadDocument,
+                (req, res) => res.status(200).send(`page with error: ${form.documents.error}`)
+            );
+            // eslint-disable-next-line no-unused-vars
+            app.use((err, req, res, next) => res.status(500).send(`error page: ${err.code}`));
+        });
+
+        it('should tell js users that the file is too big', async () => {
+            const res = await request(app)
+                .post('/document-upload')
+                .set('x-csrf-token', 'token')
+                .field('isUploadingDocument', 'true')
+                .attach('file', pdfOfSize(config.documentUpload.maxSizeBytes), pdf);
+            expect(res.status).to.equal(400);
+            expect(res.text).to.equal('The selected file must be smaller than 10MB');
+        });
+
+        it('should show non js users the page with the file size error', async () => {
+            const res = await request(app)
+                .post('/document-upload')
+                .field('isUploadingDocument', 'true')
+                .attach('file', pdfOfSize(config.documentUpload.maxSizeBytes), pdf);
+            expect(res.status).to.equal(200);
+            expect(res.text).to.equal('page with error: maxSize');
+        });
+
+        it('should do the same when the form field comes after the file', async () => {
+            const res = await request(app)
+                .post('/document-upload')
+                .attach('file', pdfOfSize(config.documentUpload.maxSizeBytes), pdf)
+                .field('isUploadingDocument', 'true');
+            expect(res.status).to.equal(200);
+            expect(res.text).to.equal('page with error: maxSize');
+        });
+
+        it('should still pass any other upload error on', async () => {
+            const res = await request(app)
+                .post('/document-upload')
+                .field('isUploadingDocument', 'true')
+                .attach('unexpected', pdfOfSize(10), pdf);
+            expect(res.status).to.equal(500);
+            expect(res.text).to.equal('error page: LIMIT_UNEXPECTED_FILE');
         });
     });
 

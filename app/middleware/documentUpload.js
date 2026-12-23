@@ -11,7 +11,18 @@ const storage = multer.memoryStorage();
 const upload = multer({storage: storage, limits: {fileSize: config.documentUpload.maxSizeBytes}});
 const documentUpload = new DocumentUpload();
 
-const getDocument = () => upload.single('file');
+const uploadSingleFile = upload.single('file');
+
+const getDocument = () => (req, res, next) => {
+    uploadSingleFile(req, res, (err) => {
+        if (err && err.code === 'LIMIT_FILE_SIZE') {
+            req.session.form = documentUpload.initDocuments(req.session.form);
+            req.fileTooBig = true;
+            return returnError(req, res, next, documentUpload.mapError(req.session.language, 'maxSize'));
+        }
+        next(err);
+    });
+};
 
 const initTimeout = () => connectTimeout(config.documentUpload.timeoutMs, {respond: false});
 
@@ -40,7 +51,7 @@ const uploadDocument = (req, res, next) => {
     const isUploadingDocument = req.body && req.body.isUploadingDocument;
     const maxFileSize = (req.body && req.body.maxFileSize) || config.documentUpload.maxSizeBytes;
 
-    if (!isUploadingDocument) {
+    if (req.fileTooBig || !isUploadingDocument) {
         return next();
     }
 
