@@ -25,8 +25,8 @@ class IhtPaper extends ValidationStep {
         ctx.grossValuePaper = ctx[`grossValueField${form}`];
         ctx.netValuePaper = ctx[`netValueField${form}`];
 
-        ctx.grossValue = parseFloat(numeral(ctx.grossValuePaper).format('0.00'));
-        ctx.netValue = parseFloat(numeral(ctx.netValuePaper).format('0.00'));
+        ctx.grossValue = Number.parseFloat(numeral(ctx.grossValuePaper).format('0.00'));
+        ctx.netValue = Number.parseFloat(numeral(ctx.netValuePaper).format('0.00'));
 
         if (!validator.isCurrency(ctx.grossValuePaper, {symbol: '£', allow_negatives: false})) {
             errors.push(FieldError(`grossValueField${form}`, 'invalidCurrencyFormat', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
