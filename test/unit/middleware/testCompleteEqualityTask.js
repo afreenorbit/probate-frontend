@@ -9,7 +9,6 @@ chai.use(sinonChai);
 const modulePath = 'app/middleware/completeEqualityTask';
 const proxyquire = require('proxyquire');
 const FormData = require('app/services/FormData');
-const completeEqualityTask = require('../../../app/middleware/completeEqualityTask');
 const fetch = require('node-fetch');
 const HttpsProxyAgent = require('https-proxy-agent');
 const AsyncFetch = require('app/utils/AsyncFetch');
@@ -32,7 +31,6 @@ describe('completeEqualityTask', () => {
             const completeEqualityTaskStubbed = proxyquire(modulePath, {'app/utils/AsyncFetch': {fetchJson: fetchJsonStub}});
 
             const params = {
-                isEnabled: true,
                 req: {
                     session: {
                         caseType: 'gop',
@@ -74,7 +72,6 @@ describe('completeEqualityTask', () => {
             const completeEqualityTaskStubbed = proxyquire(modulePath, {'app/utils/AsyncFetch': {fetchJson: fetchJsonStub}});
 
             const params = {
-                isEnabled: true,
                 req: {
                     session: {
                         caseType: 'gop',
@@ -109,7 +106,6 @@ describe('completeEqualityTask', () => {
             const fetchJsonStub = sinon.stub().returns(Promise.resolve({status: 'DOWN', 'pcq-backend': {status: 'DOWN'}}));
             const completeEqualityTaskStubbed = proxyquire(modulePath, {'app/utils/AsyncFetch': {fetchJson: fetchJsonStub}});
             const params = {
-                isEnabled: true,
                 req: {
                     session: {
                         caseType: 'intestacy',
@@ -137,74 +133,6 @@ describe('completeEqualityTask', () => {
                 done();
                 formDataStub.restore();
             }, 2500);
-        });
-    });
-
-    describe('PCQ feature toggle is OFF', () => {
-        it('[PROBATE] should redirect to Task List', (done) => {
-            const formDataStub = sinon.stub(FormData.prototype, 'post');
-            const params = {
-                isEnabled: false,
-                req: {
-                    session: {
-                        caseType: 'gop',
-                        form: {
-                            applicantEmail: 'test@email.com',
-                            ccdCase: {
-                                id: 1234567890123456
-                            }
-                        }
-                    }
-                },
-                res: {
-                    redirect: sinon.stub()
-                },
-                next: sinon.spy()
-            };
-
-            completeEqualityTask(params);
-
-            setTimeout(() => {
-                sinon.assert.calledOnce(params.res.redirect);
-                expect(params.res.redirect.calledOnce).to.equal(true);
-                expect(params.res.redirect).to.have.been.calledWith('/task-list');
-
-                done();
-                formDataStub.restore();
-            }, 500);
-        });
-
-        it('[INTESTACY] should redirect to Summary', (done) => {
-            const formDataStub = sinon.stub(FormData.prototype, 'post');
-            const params = {
-                isEnabled: false,
-                req: {
-                    session: {
-                        caseType: 'intestacy',
-                        form: {
-                            applicantEmail: 'test@email.com',
-                            ccdCase: {
-                                id: 1234567890123456
-                            }
-                        }
-                    }
-                },
-                res: {
-                    redirect: sinon.stub()
-                },
-                next: sinon.spy()
-            };
-
-            completeEqualityTask(params);
-
-            setTimeout(() => {
-                sinon.assert.calledOnce(params.res.redirect);
-                expect(params.res.redirect.calledOnce).to.equal(true);
-                expect(params.res.redirect).to.have.been.calledWith('/summary');
-
-                done();
-                formDataStub.restore();
-            }, 500);
         });
     });
 

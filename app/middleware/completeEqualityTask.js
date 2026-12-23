@@ -14,7 +14,7 @@ const completeEqualityTask = (params) => {
         [config.services.orchestrator.url, params.req.sessionID]
     );
 
-    if (params.isEnabled && !get(params.req.session.form, 'equality.pcqId', false)) {
+    if (!get(params.req.session.form, 'equality.pcqId', false)) {
         const fetchOpts = AsyncFetch.fetchOptions({}, 'GET', {});
         AsyncFetch.fetchJson(FormatUrl.format(config.services.equalityAndDiversity.url, config.endpoints.health), fetchOpts)
             .then(json => {
