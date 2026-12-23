@@ -7,6 +7,62 @@ describe('FormatDate.js', () => {
         delete require.cache[require.resolve('config')];
     });
 
+    describe('checkDateParts', () => {
+        const dod = (day, month, year) => ({'dod-day': day, 'dod-month': month, 'dod-year': year});
+
+        it('should return no problems for a valid date', () => {
+            expect(DateValidation.checkDateParts(dod('15', '6', '2020'), 'dod')).to.deep.equal({
+                missingFields: [],
+                isOutOfRange: false,
+                isNonNumeric: false
+            });
+        });
+
+        it('should return one missing part', () => {
+            expect(DateValidation.checkDateParts(dod(undefined, '6', '2020'), 'dod').missingFields).to.deep.equal(['day']);
+            expect(DateValidation.checkDateParts(dod('15', null, '2020'), 'dod').missingFields).to.deep.equal(['month']);
+            expect(DateValidation.checkDateParts(dod('15', '6', ''), 'dod').missingFields).to.deep.equal(['year']);
+        });
+
+        it('should return two missing parts', () => {
+            expect(DateValidation.checkDateParts(dod(undefined, null, '2020'), 'dod').missingFields).to.deep.equal(['day', 'month']);
+            expect(DateValidation.checkDateParts(dod('', '6', undefined), 'dod').missingFields).to.deep.equal(['day', 'year']);
+            expect(DateValidation.checkDateParts(dod('15', null, ''), 'dod').missingFields).to.deep.equal(['month', 'year']);
+        });
+
+        it('should return three missing parts', () => {
+            expect(DateValidation.checkDateParts(dod(undefined, null, ''), 'dod').missingFields).to.deep.equal(['day', 'month', 'year']);
+            expect(DateValidation.checkDateParts({}, 'dod').missingFields).to.deep.equal(['day', 'month', 'year']);
+        });
+
+        it('should flag a day out of range at both ends', () => {
+            expect(DateValidation.checkDateParts(dod('0', '6', '2020'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('32', '6', '2020'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('1', '6', '2020'), 'dod').isOutOfRange).to.equal(false);
+            expect(DateValidation.checkDateParts(dod('31', '6', '2020'), 'dod').isOutOfRange).to.equal(false);
+        });
+
+        it('should flag a month out of range at both ends', () => {
+            expect(DateValidation.checkDateParts(dod('15', '0', '2020'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', '13', '2020'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', '1', '2020'), 'dod').isOutOfRange).to.equal(false);
+            expect(DateValidation.checkDateParts(dod('15', '12', '2020'), 'dod').isOutOfRange).to.equal(false);
+        });
+
+        it('should flag a year out of range at both ends', () => {
+            expect(DateValidation.checkDateParts(dod('15', '6', '999'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', '6', '10000'), 'dod').isOutOfRange).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', '6', '1000'), 'dod').isOutOfRange).to.equal(false);
+            expect(DateValidation.checkDateParts(dod('15', '6', '9999'), 'dod').isOutOfRange).to.equal(false);
+        });
+
+        it('should flag a part that is not a number', () => {
+            expect(DateValidation.checkDateParts(dod('ab', '6', '2020'), 'dod').isNonNumeric).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', 'June', '2020'), 'dod').isNonNumeric).to.equal(true);
+            expect(DateValidation.checkDateParts(dod('15', '6', '20x0'), 'dod').isNonNumeric).to.equal(true);
+        });
+    });
+
     describe('isInactivePeriod', () => {
         it('should return false if no date is provided', () => {
             expect(DateValidation.isInactivePeriod()).to.equal(false);

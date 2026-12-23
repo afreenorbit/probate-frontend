@@ -15,6 +15,23 @@ class DateValidation {
         return true;
     }
 
+    // Checks the day, month and year parts of a date, e.g. ctx['dod-day'] for name 'dod'
+    static checkDateParts(ctx, name) {
+        const day = ctx[`${name}-day`];
+        const month = ctx[`${name}-month`];
+        const year = ctx[`${name}-year`];
+
+        const missingFields = ['day', 'month', 'year'].filter(f => typeof ctx[`${name}-${f}`] === 'undefined' || ctx[`${name}-${f}`] === null || ctx[`${name}-${f}`] === '');
+        const isOutOfRange = Boolean(
+            (day && (day < 1 || day > 31)) ||
+            (month && (month < 1 || month > 12)) ||
+            (year && (year < 1000 || year > 9999))
+        );
+        const isNonNumeric = Number.isNaN(Number(day)) || Number.isNaN(Number(month)) || Number.isNaN(Number(year));
+
+        return {missingFields, isOutOfRange, isNonNumeric};
+    }
+
     static isInactivePeriod(date) {
         if (!date) {
             return false;
