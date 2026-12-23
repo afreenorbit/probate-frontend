@@ -2,7 +2,6 @@
 
 const ValidationStep = require('app/core/steps/ValidationStep');
 const JourneyMap = require('app/core/JourneyMap');
-const featureToggle = require('app/utils/FeatureToggle');
 const FieldError = require('../../../../components/error');
 
 class CodicilsNumber extends ValidationStep {
@@ -13,11 +12,7 @@ class CodicilsNumber extends ValidationStep {
 
     next(req, ctx) {
         const journeyMap = new JourneyMap(req.session.journey);
-        if (featureToggle.isEnabled(req.session.featureToggles, 'ft_will_condition')) {
-            return journeyMap.nextStep(this, ctx);
-        }
-
-        return journeyMap.getNextStepByName('TaskList');
+        return journeyMap.nextStep(this, ctx);
     }
 
     getContextData(req) {
