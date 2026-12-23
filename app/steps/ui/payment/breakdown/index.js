@@ -130,7 +130,7 @@ class PaymentBreakdown extends Step {
                     }
 
                     const data = {
-                        amount: parseFloat(ctx.total),
+                        amount: Number.parseFloat(ctx.total),
                         authToken: ctx.authToken,
                         serviceAuthToken: serviceAuthResult,
                         userId: ctx.userId,
