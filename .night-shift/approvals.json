@@ -77,7 +77,7 @@
       "name": "ft_pcq",
       "type": "boolean",
       "retirementApproved": true,
-      "approvedAfterMinutes": 265,
+      "approvedAfterMinutes": 0,
       "legacyTests": [
         "PCQ feature toggle is OFF [PROBATE] should redirect to Task List",
         "PCQ feature toggle is OFF [INTESTACY] should redirect to Summary"
