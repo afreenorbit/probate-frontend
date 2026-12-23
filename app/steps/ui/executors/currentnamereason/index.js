@@ -19,8 +19,8 @@ class ExecutorCurrentNameReason extends ValidationStep {
     getContextData(req) {
         const ctx = super.getContextData(req);
         this.setCodicilFlagInCtx(ctx, req.session.form);
-        if (req.params && !isNaN(req.params[0])) {
-            ctx.index = parseInt(req.params[0]);
+        if (req.params && !Number.isNaN(Number(req.params[0]))) {
+            ctx.index = Number.parseInt(req.params[0]);
             req.session.indexPosition = ctx.index;
         } else if (req.params && req.params[0] === '*') {
             ctx.index = req.session.indexPosition ||
