@@ -21,8 +21,8 @@ class IhtValue extends ValidationStep {
     }
 
     handlePost(ctx, errors, formdata, session) {
-        ctx.grossValue = parseFloat(numeral(ctx.grossValueField).format('0.00'));
-        ctx.netValue = parseFloat(numeral(ctx.netValueField).format('0.00'));
+        ctx.grossValue = Number.parseFloat(numeral(ctx.grossValueField).format('0.00'));
+        ctx.netValue = Number.parseFloat(numeral(ctx.netValueField).format('0.00'));
 
         if (!validator.isCurrency(ctx.grossValueField, {symbol: '£', allow_negatives: false})) {
             errors.push(FieldError('grossValueField', 'invalidCurrencyFormat', this.resourcePath, this.generateContent({}, {}, session.language), session.language));
