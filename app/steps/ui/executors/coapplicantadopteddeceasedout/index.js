@@ -14,8 +14,8 @@ class CoApplicantAdoptedDeceasedOut extends ValidationStep {
     getContextData(req) {
         const formData = req.session.form;
         const ctx = super.getContextData(req);
-        if (req.params && !isNaN(req.params[0])) {
-            ctx.index = parseInt(req.params[0]);
+        if (req.params && !Number.isNaN(Number(req.params[0]))) {
+            ctx.index = Number.parseInt(req.params[0]);
         } else {
             // the only context in which we can be on this page is:
             //  - the applicant is the parent
