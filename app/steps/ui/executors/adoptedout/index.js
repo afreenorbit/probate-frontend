@@ -2,7 +2,7 @@
 
 const ValidationStep = require('app/core/steps/ValidationStep');
 const FormatName = require('../../../../utils/FormatName');
-const ExecutorsWrapper = require('../../../../wrappers/Executors');
+const CoApplicantIndex = require('../../../../utils/CoApplicantIndex');
 const pageUrl = '/coapplicant-adopted-out';
 const ADOPTED_OUT_FIELDS = [
     'childAdoptedOut',
@@ -51,13 +51,7 @@ class CoApplicantAdoptedOut extends ValidationStep {
     getContextData(req) {
         const ctx = super.getContextData(req);
         const formdata = req.session.form;
-        if (req.params && !Number.isNaN(Number(req.params[0]))) {
-            ctx.index = Number.parseInt(req.params[0]);
-        } else {
-            const executorsWrapper = new ExecutorsWrapper(formdata.executors);
-            ctx.index = executorsWrapper.getNextIndex();
-            ctx.redirect = `${pageUrl}/${ctx.index}`;
-        }
+        CoApplicantIndex.setIndex(req, ctx, pageUrl);
         ctx.deceasedName = FormatName.format(formdata.deceased);
         ctx.applicantName = ctx.list?.[ctx.index]?.fullName;
         return ctx;
