@@ -89,6 +89,44 @@
           "identityOverrides": 0
         }
       }
+    },
+    {
+      "name": "ft_will_condition",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 0,
+      "legacyTests": [
+        "WillCodicils nextStepUrl() for will condition toggle OFF should return the url for the next step if there are no codicils",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = OFF Updates the context: DeceasedTask complete, ExecutorsTask not started",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = OFF Updates the context: DeceasedTask complete, ExecutorsTask started",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = OFF Updates the context: Review and confirm not started",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = ON Updates the context: DeceasedTask complete, ExecutorsTask not started",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = ON Updates the context: DeceasedTask complete, ExecutorsTask started",
+        "Tasklist updateTaskStatus() Probate Journey - will condition FT = ON Updates the context: Review and confirm not started",
+        "deceased-married Verify Content, Errors and Redirection test it redirects to Will Codicils page for FT off: /will-codicils",
+        "will-codicils Verify Content, Errors and Redirection test it redirects to TaskList page: /task-list",
+        "codicils-number Verify Content, Errors and Redirection test it redirects to TaskList page: /task-list"
+      ],
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
+    },
+    {
+      "name": "ft_excepted_estates",
+      "type": "boolean",
+      "retirementApproved": true,
+      "approvedAfterMinutes": 60,
+      "states": {
+        "demo": {
+          "enabled": true,
+          "segmentOverrides": 0,
+          "identityOverrides": 0
+        }
+      }
     }
   ]
 }
