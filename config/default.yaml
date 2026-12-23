@@ -10,7 +10,6 @@ featureToggles:
     firstName: 'Probate'
     lastName: 'Frontend'
     key: 'LAUNCHDARKLY_USER_KEY'
-  ft_pcq: 'probate-pcq'
   ft_excepted_estates: 'probate-excepted-estates'
   ft_will_condition : 'probate-will-condition'
   appwideToggles: []
